@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import { AnimatePresence, motion } from 'motion/react'
 import { Megaphone, Bell, Trophy, ChevronLeft, ChevronRight, Pin } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { usePhotoRows } from '@/lib/site-images'
+import { defaultAchieverImages } from '@/lib/gallery-data'
 
 /* ============================================================
    DATA
@@ -21,6 +24,7 @@ const announcements = [
   {
     date: '2026',
     title: 'Admission Open for Class Nursery to Class IX (Session 2026-27)',
+    slot: 'announcement-1',
     image: '/images/3.png',
   },
   //   {
@@ -35,18 +39,9 @@ const announcements = [
   //   },
 ]
 
-const achievers = [
-  { name: '', cls: '', image: '/images/an (3).png' },
-  { name: '', cls: '', image: '/images/an (7).png' },
-  { name: '', cls: '', image: '/images/an (2).png' },
+const defaultAchievers = defaultAchieverImages.map((image) => ({ name: '', cls: '', image }))
 
-  { name: '', cls: '', image: '/images/an (5).png' },
-  { name: '', cls: '', image: '/images/an (4).png' },
-  { name: '', cls: '', image: '/images/an (8).png' },
-
-  { name: '', cls: '', image: '/images/an (6).png' },
-  { name: '', cls: '', image: '/images/an (1).png' },
-]
+const achieverCategories = ['achievers']
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -174,7 +169,7 @@ function RecentAnnouncements() {
             className="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-muted"
           >
             <div className="relative size-14 shrink-0 overflow-hidden rounded-lg border border-border">
-              <Image src={a.image} alt="" fill className="object-cover" sizes="56px" />
+              <SiteImage slot={a.slot} fallback={a.image} alt="" fill className="object-cover" sizes="56px" />
             </div>
             <div className="min-w-0">
               <p className="text-xs font-bold text-primary">{a.date}</p>
@@ -193,14 +188,21 @@ function RecentAnnouncements() {
 
 function AchieversCarousel() {
   const [index, setIndex] = useState(0)
+  const rows = usePhotoRows(achieverCategories)
+  const achievers = rows
+    ? rows.map((r) => ({ name: r.caption, cls: '', image: r.url }))
+    : defaultAchievers
+
+  const total = achievers.length
 
   useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % achievers.length), 5000)
+    if (total < 2) return
+    const id = setInterval(() => setIndex((i) => (i + 1) % total), 5000)
     return () => clearInterval(id)
-  }, [])
+  }, [total])
 
-  const go = (dir: number) => setIndex((i) => (i + dir + achievers.length) % achievers.length)
-  const current = achievers[index]
+  const go = (dir: number) => setIndex((i) => (i + dir + total) % total)
+  const current = achievers[index % total]
 
   return (
     <CardShell

@@ -2,38 +2,44 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import { ArrowLeft, ArrowRight, Bell } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const slides = [
   {
+    slot: 'hero-1',
     image: '/images/sch.png',
     title: 'Shaping Futures with Purpose',
     text: 'At Ursuline Convent School, we nurture confident learners through quality education, strong values, and opportunities to discover their true potential.',
   },
   {
-    image: '/images/img.JPG',
+    slot: 'hero-2',
+    image: '/images/img.jpg',
     title: 'Learning Beyond the Classroom',
     text: 'Education comes alive through meaningful experiences that encourage students to explore, question, create, and grow with confidence.',
   },
   {
-    image: '/images/img3.JPG',
+    slot: 'hero-3',
+    image: '/images/img3.jpg',
     title: 'Inspiring Curious Young Minds',
     text: 'With caring teachers and an engaging learning environment, we encourage curiosity, creativity, and a lifelong love for learning.',
   },
   {
-    image: '/images/img2.JPG',
+    slot: 'hero-4',
+    image: '/images/img2.jpg',
     title: 'Building Character for Life',
     text: 'We believe true education goes beyond academics by developing discipline, kindness, responsibility, and respect in every student.',
   },
   {
-    image: '/images/img8.JPG',
+    slot: 'hero-5',
+    image: '/images/img8.jpg',
     title: 'Discover. Learn. Achieve.',
     text: 'Every child is encouraged to explore their strengths, overcome challenges, and take confident steps toward a successful future.',
   },
   {
-    image: '/images/img6.JPG',
+    slot: 'hero-6',
+    image: '/images/img6.jpg',
     title: 'Growing Together, Achieving Together',
     text: 'Through a supportive school community, we help students develop confidence, leadership, and the skills they need for tomorrow.',
   },
@@ -94,8 +100,9 @@ export function Hero() {
   className={cn('absolute inset-0', isActive && variant)}
 >
   <div className="ken-burns absolute inset-0">
-              <Image
-                src={slide.image}
+              <SiteImage
+                slot={slide.slot}
+                fallback={slide.image}
                 alt=""
                 fill
                 priority={i === 0}

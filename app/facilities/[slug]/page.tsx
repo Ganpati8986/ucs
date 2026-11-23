@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CheckCircle2 } from 'lucide-react'
@@ -25,11 +25,11 @@ export default async function FacilityPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <PageBanner title={facility.title} trail={[{ label: 'Our Facilities', href: '/facilities' }]} image={facility.image} />
+      <PageBanner title={facility.title} trail={[{ label: 'Our Facilities', href: '/facilities' }]} image={facility.image} slot={`facility-${facility.slug}`} />
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 lg:grid-cols-3 lg:px-8">
         <div className="lg:col-span-2">
           <div className="relative aspect-video overflow-hidden rounded-sm shadow-lg">
-            <Image src={facility.image} alt={`${facility.title} at Ursuline Convent School`} fill className="object-cover" sizes="(min-width: 1024px) 66vw, 100vw" />
+            <SiteImage slot={`facility-${facility.slug}`} fallback={facility.image} alt={`${facility.title} at Ursuline Convent School`} fill className="object-cover" sizes="(min-width: 1024px) 66vw, 100vw" />
           </div>
           <SectionHeading eyebrow="Our Facilities" title={facility.title} className="mt-10" />
           <p className="mt-4 text-lg font-medium text-navy">{facility.summary}</p>

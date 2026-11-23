@@ -54,33 +54,13 @@ import { Download, ExternalLink, Eye, FileText, GraduationCap } from 'lucide-rea
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { PageBanner } from '@/components/site/page-banner'
+import { bookList, COMBINED_BOOK_LIST, type BookListDoc } from '@/lib/disclosures'
+import { useDocs } from '@/lib/site-documents'
 
-type BookListDoc = {
-  label: string
-  file: string
-}
-
-// Update these paths to wherever the actual class-wise PDFs are stored, e.g. /documents/book-list/class-1.pdf
-const bookList: BookListDoc[] = [
-  { label: 'Nursery', file: '/documents/classnur%20book-list.pdf' },
-  { label: 'LKG', file: '/documents/classlkg%20book-list.pdf' },
-  { label: 'UKG', file: '/documents/classukg%20book-list.pdf' },
-  { label: 'Class 1', file: '/documents/class1%20book-list.pdf' },
-  { label: 'Class 2', file: '/documents/class2%20book-list.pdf' },
-  { label: 'Class 3', file: '/documents/class3%20book-list.pdf' },
-  { label: 'Class 4', file: '/documents/class4%20book-list.pdf' },
-  { label: 'Class 5', file: '/documents/class5%20book-list.pdf' },
-  { label: 'Class 6', file: '/documents/class6%20book-list.pdf' },
-  { label: 'Class 7', file: '/documents/class7%20book-list.pdf' },
-  { label: 'Class 8', file: '/documents/class8%20book-list.pdf' },
-  { label: 'Class 9', file: '/documents/class9%20book-list.pdf' },
-  { label: 'Class 10', file: '/documents/class10%20book-list.pdf' },
-]
-
-const COMBINED_BOOK_LIST = '/documents/Books List 2026-2027.pdf'
 
 export default function BookListPage() {
   const [active, setActive] = useState<BookListDoc | null>(null)
+  const { file: docFile, dl } = useDocs()
 
   return (
     <>
@@ -94,7 +74,7 @@ export default function BookListPage() {
           </span>
           <h2 className="font-heading text-2xl font-extrabold text-navy">Books List 2026-2027</h2>
           <a
-            href={COMBINED_BOOK_LIST}
+            href={dl(COMBINED_BOOK_LIST, 'Books List 2026-2027')}
             download
             className="ml-auto flex items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-sm font-bold text-white hover:bg-navy"
           >
@@ -124,13 +104,13 @@ export default function BookListPage() {
                 </div>
 
                 <div className="flex shrink-0 gap-2">
-                  <Button size="sm" onClick={() => setActive(doc)} aria-label={`View ${doc.label} book list`}>
+                  <Button size="sm" onClick={() => setActive({ ...doc, file: docFile(doc.file) })} aria-label={`View ${doc.label} book list`}>
                     <Eye aria-hidden /> View
                   </Button>
                   <Button
                     size="sm"
                     variant="outline"
-                    render={<a href={doc.file} download />}
+                    render={<a href={dl(doc.file, `${doc.label} book list`)} download />}
                     nativeButton={false}
                     aria-label={`Download ${doc.label} book list`}
                   >
@@ -166,7 +146,7 @@ export default function BookListPage() {
                 >
                   <ExternalLink aria-hidden /> Open in new tab
                 </Button>
-                <Button size="sm" render={<a href={active.file} download />} nativeButton={false}>
+                <Button size="sm" render={<a href={dl(active.file, `${active.label} book list`)} download />} nativeButton={false}>
                   <Download aria-hidden /> Download
                 </Button>
               </div>

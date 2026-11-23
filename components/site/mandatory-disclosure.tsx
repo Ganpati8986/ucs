@@ -119,6 +119,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { disclosures, type DisclosureDocument } from '@/lib/disclosures'
+import { useDocs } from '@/lib/site-documents'
 
 const generalInfo: { label: string; value: string }[] = [
   { label: 'Name of the School', value: 'URSULINE CONVENT SCHOOL' },
@@ -133,6 +134,7 @@ const generalInfo: { label: string; value: string }[] = [
 export function MandatoryDisclosure() {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState<DisclosureDocument | null>(null)
+  const { file: docFile, dl } = useDocs()
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -220,13 +222,13 @@ export function MandatoryDisclosure() {
                       <FileText className="hidden size-5 shrink-0 text-navy sm:block" aria-hidden />
                       <span className="flex-1 font-medium text-navy">{doc.title}</span>
                       <div className="flex gap-2">
-                        <Button size="sm" onClick={() => setActive(doc)} aria-label={`View ${doc.title}`}>
+                        <Button size="sm" onClick={() => setActive({ ...doc, file: docFile(doc.file) })} aria-label={`View ${doc.title}`}>
                           <Eye aria-hidden /> View
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
-                          render={<a href={doc.file} download />}
+                          render={<a href={dl(doc.file, doc.title)} download />}
                           nativeButton={false}
                           aria-label={`Download ${doc.title}`}
                         >
@@ -255,7 +257,7 @@ export function MandatoryDisclosure() {
                 <Button variant="outline" size="sm" render={<a href={active.file} target="_blank" rel="noopener noreferrer" />} nativeButton={false}>
                   <ExternalLink aria-hidden /> Open in new tab
                 </Button>
-                <Button size="sm" render={<a href={active.file} download />} nativeButton={false}>
+                <Button size="sm" render={<a href={dl(active.file, active.title)} download />} nativeButton={false}>
                   <Download aria-hidden /> Download
                 </Button>
               </div>

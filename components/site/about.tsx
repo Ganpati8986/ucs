@@ -109,7 +109,7 @@
 
 'use client'
 
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import { CheckCircle2, GraduationCap, Smile, Sparkles } from 'lucide-react'
 import { motion, useInView } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
@@ -227,8 +227,9 @@ export function About() {
           }}
           className="relative"
         >
-          <Image
-            src="/images/img.JPG"
+          <SiteImage
+            slot="about-image"
+            fallback="/images/img.jpg"
             alt="Students learning at Ursuline Convent School"
             width={720}
             height={520}

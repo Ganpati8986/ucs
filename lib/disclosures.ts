@@ -42,3 +42,27 @@ export const disclosures: DisclosureCategory[] = [
     ],
   },
 ]
+
+export type BookListDoc = {
+  label: string
+  file: string
+}
+
+// Update these paths to wherever the actual class-wise PDFs are stored, e.g. /documents/book-list/class-1.pdf
+export const bookList: BookListDoc[] = [
+  { label: 'Nursery', file: '/documents/classnur%20book-list.pdf' },
+  { label: 'LKG', file: '/documents/classlkg%20book-list.pdf' },
+  { label: 'UKG', file: '/documents/classukg%20book-list.pdf' },
+  { label: 'Class 1', file: '/documents/class1%20book-list.pdf' },
+  { label: 'Class 2', file: '/documents/class2%20book-list.pdf' },
+  { label: 'Class 3', file: '/documents/class3%20book-list.pdf' },
+  { label: 'Class 4', file: '/documents/class4%20book-list.pdf' },
+  { label: 'Class 5', file: '/documents/class5%20book-list.pdf' },
+  { label: 'Class 6', file: '/documents/class6%20book-list.pdf' },
+  { label: 'Class 7', file: '/documents/class7%20book-list.pdf' },
+  { label: 'Class 8', file: '/documents/class8%20book-list.pdf' },
+  { label: 'Class 9', file: '/documents/class9%20book-list.pdf' },
+  { label: 'Class 10', file: '/documents/class10%20book-list.pdf' },
+]
+
+export const COMBINED_BOOK_LIST = '/documents/Books List 2026-2027.pdf'

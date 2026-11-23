@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import { Play } from 'lucide-react'
 import { PageBanner } from '@/components/site/page-banner'
 
 export const metadata: Metadata = { title: 'Video Gallery' }
 
 const videos = [
-  { thumb: '/images/sch.png', title: 'Campus Tour' },
-  { thumb: '/images/3.png', title: 'Annual Sports Meet' },
-  { thumb: '/images/7.png', title: 'Science Exhibition' },
-  { thumb: '/images/fr.png', title: 'Annual Day Celebration' },
+  { slot: 'video-1', thumb: '/images/sch.png', title: 'Campus Tour' },
+  { slot: 'video-2', thumb: '/images/3.png', title: 'Annual Sports Meet' },
+  { slot: 'video-3', thumb: '/images/7.png', title: 'Science Exhibition' },
+  { slot: 'video-4', thumb: '/images/fr.png', title: 'Annual Day Celebration' },
 ]
 
 export default function VideoGalleryPage() {
@@ -21,7 +21,7 @@ export default function VideoGalleryPage() {
           {videos.map((v) => (
             <li key={v.title} className="overflow-hidden rounded-sm bg-white shadow-md">
               <div className="relative aspect-video bg-navy">
-                <Image src={v.thumb} alt="" fill className="object-cover opacity-70" sizes="(min-width: 640px) 50vw, 100vw" />
+                <SiteImage slot={v.slot} fallback={v.thumb} alt="" fill className="object-cover opacity-70" sizes="(min-width: 640px) 50vw, 100vw" />
                 <span className="absolute inset-0 flex items-center justify-center">
                   <span className="flex size-16 items-center justify-center rounded-full bg-primary text-white shadow-lg">
                     <Play className="ml-1 size-7 fill-current" aria-hidden />

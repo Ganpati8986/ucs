@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import { motion } from 'motion/react'
 import { SectionHeading } from './section-heading'
 
@@ -8,21 +8,25 @@ const EASE = [0.22, 1, 0.36, 1] as const
 
 const facilities = [
   {
+    slot: 'home-facility-extra',
     image: '/images/img13.jpeg',
     title: 'Extra-Curricular Activities',
     text: 'Hands-on activities that bring classroom concepts to life and deepen understanding.',
   },
   {
+    slot: 'home-facility-sports',
     image: '/images/img11.jpeg',
     title: 'Sports',
     text: 'Games and athletics that teach teamwork, fair play, discipline and lifelong health.',
   },
   {
+    slot: 'home-facility-co',
     image: '/images/img14.jpeg',
     title: 'Co-Curricular',
     text: 'A secure, caring setting that nurtures social, emotional, cultural and physical growth.',
   },
   {
+    slot: 'home-facility-transport',
     image: '/images/trans.png',
     title: 'Transportation',
     text: 'Safe, reliable school buses so the journey to and from school is stress-free.',
@@ -63,8 +67,9 @@ export function Facilities() {
               className="group overflow-hidden rounded-sm bg-white shadow-md transition-shadow duration-300 hover:shadow-xl"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <Image
-                  src={f.image}
+                <SiteImage
+                  slot={f.slot}
+                  fallback={f.image}
                   alt=""
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"

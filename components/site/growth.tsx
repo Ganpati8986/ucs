@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import { CalendarCheck, House, PenTool } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '@/lib/utils'
@@ -9,8 +9,8 @@ import { cn } from '@/lib/utils'
 const EASE = [0.22, 1, 0.36, 1] as const
 
 const growthImages = [
-  '/images/topstudents1.png',
-  '/images/topstudents2.png',
+  { slot: 'growth-1', src: '/images/topstudents1.png' },
+  { slot: 'growth-2', src: '/images/topstudents2.png' },
 ]
 
 const highlights = [
@@ -130,8 +130,9 @@ export function Growth() {
             transition={{ duration: 0.7, ease: EASE }}
             className="absolute inset-0"
           >
-            <Image
-              src={growthImages[index]}
+            <SiteImage
+              slot={growthImages[index].slot}
+              fallback={growthImages[index].src}
               alt="Students at Ursuline Convent School"
               fill
               priority={index === 0}
@@ -143,9 +144,9 @@ export function Growth() {
 
         {/* Carousel dots */}
         <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
-          {growthImages.map((src, i) => (
+          {growthImages.map(({ slot }, i) => (
             <button
-              key={src}
+              key={slot}
               type="button"
               onClick={() => setSlide([i, i > index ? 1 : -1])}
               aria-label={`Show image ${i + 1}`}

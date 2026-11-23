@@ -1,7 +1,7 @@
 'use client'
 
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import { Quote } from 'lucide-react'
 import { motion } from 'motion/react'
 import { PageBanner } from '@/components/site/page-banner'
@@ -95,8 +95,9 @@ export default function PrincipalMessagePage() {
             }}
             className="relative aspect-square overflow-hidden rounded-sm border-b-4 border-primary shadow-lg"
           >
-            <Image
-              src="/images/nirmala.png"
+            <SiteImage
+              slot="principal-photo"
+              fallback="/images/nirmala.png"
               alt="Principal of Ursuline Convent School, Khalari"
               fill
               className="object-cover"

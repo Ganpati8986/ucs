@@ -65,10 +65,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Barlow, Roboto } from 'next/font/google'
-import { Header } from '@/components/site/header'
-import { Footer } from '@/components/site/footer'
-import { WhatsAppButton } from '@/components/site/whatsapp-button'
-import { AdmissionPopup } from '@/components/site/admission-popup'
+import { SiteChrome } from '@/components/site/chrome'
 import './globals.css'
 
 const barlow = Barlow({
@@ -113,11 +110,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${barlow.variable} ${roboto.variable}`}>
       <body className="antialiased">
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppButton />
-        <AdmissionPopup />
+        <SiteChrome>{children}</SiteChrome>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

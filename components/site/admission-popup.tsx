@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import { GraduationCap } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { school } from '@/lib/site'
@@ -43,7 +43,7 @@ export function AdmissionPopup() {
       <DialogContent className="max-h-[90vh] gap-0 overflow-y-auto rounded-sm p-0 sm:max-w-3xl">
         <div className="grid md:grid-cols-5">
           <div className="relative hidden bg-navy md:col-span-2 md:block">
-            <Image src="/images/7.png" alt="" fill className="object-cover opacity-40" sizes="300px" />
+            <SiteImage slot="admission-popup" fallback="/images/7.png" alt="" fill className="object-cover opacity-40" sizes="300px" />
             <div className="relative flex h-full flex-col justify-end gap-3 p-6 text-white">
               <span className="flex size-12 items-center justify-center rounded-full bg-primary">
                 <GraduationCap className="size-6" aria-hidden />

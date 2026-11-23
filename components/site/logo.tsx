@@ -21,7 +21,7 @@
 // }
 
 
-import Image from 'next/image'
+import { SiteImage } from '@/components/site/site-image'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
@@ -44,8 +44,9 @@ export function Logo({
       <div className="logo-wrapper relative flex h-14 w-14 shrink-0 items-center justify-center">
         <div className="logo-glow absolute inset-1 rounded-full" />
 
-        <Image
-          src="/images/logo.png"
+        <SiteImage
+          slot="logo"
+          fallback="/images/logo.png"
           alt="Ursuline Convent School Logo"
           width={56}
           height={56}
