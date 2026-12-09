@@ -48,12 +48,21 @@ const slides = [
 // A 5th, 6th... slide just continues the same cycle (index % 4).
 const enterAnimations = ['enter-right', 'enter-zoom', 'enter-left', 'enter-top']
 
+// const announcements = [
+//   // 'Admissions open for session 2026-27',
+//   // 'Annual Day celebration on 15th December',
+//   // 'Class X & XII board results declared',
+//   // 'Winter vacation from 25th Dec to 2nd Jan',
+//   'Admissions Open for Nursery to Class IX (Session 2026-2027)'
+// ]
+
 const announcements = [
-  // 'Admissions open for session 2026-27',
   // 'Annual Day celebration on 15th December',
   // 'Class X & XII board results declared',
   // 'Winter vacation from 25th Dec to 2nd Jan',
-  'Admissions Open for Nursery to Class IX (Session 2026-2027)'
+  'Admissions Open for Nursery to Class IX (Session 2027-2028)',
+  'Entrance Test on 13/02/2027 (Saturday) at 12:30 p.m. | Admission Form: Rs. 500/- at the Fee Counter',
+  'Result: 20/02/2027 | Admission Dates: 22, 23 & 24/02/2027',
 ]
 
 export function Hero() {
