@@ -1292,7 +1292,7 @@ const announcements: AnnouncementItem[] = [
       'Parents/guardians may collect the admission form (Rs. 500/-) from the Fee Counter. Entrance test on 13/02/2027 for Nursery, LKG, UKG and Std. I to IX. Transfer Certificate is required at the time of admission; Birth Certificate is required for Nursery, LKG & UKG. Admission fee: Rs. 5000/-. Nursery students get a free pair of socks, belt and tie.',
     slot: 'announcement-1',
     image: '/images/3.png',
-    href: '/documents/admission-2027-28.pdf',
+    href: '/documents/notice.pdf',
     badges: ['new', 'important'],
     isPdf: true,
   },
